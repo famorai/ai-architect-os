@@ -1,28 +1,41 @@
-# Illustrative aliases, not guaranteed model IDs. Verify provider catalog and terms before use.
+# Model IDs and free-tier availability must be verified against current provider catalogs.
 models:
   default:
     provider: mock
     model: mock
-    purpose: development_without_external_calls
-  fast_reasoning:
-    provider: groq
-    model: ${GROQ_MODEL}
-    purpose: low_latency_experiment
-  general:
+    enabled: true
+    timeout_seconds: 15
+    max_retries: 0
+    max_output_tokens: 1024
+    capabilities: [chat, text]
+    fallback: null
+  gemini_general:
     provider: gemini
-    model: ${GEMINI_MODEL}
-    purpose: general_reasoning_and_multilingual
-  fallback:
+    model: "${GEMINI_MODEL}"
+    api_key_env: GEMINI_API_KEY
+    enabled: true
+    timeout_seconds: 45
+    max_retries: 2
+    max_output_tokens: 2048
+    capabilities: [chat, text]
+    fallback: groq_fast
+  groq_fast:
+    provider: groq
+    model: "${GROQ_MODEL}"
+    api_key_env: GROQ_API_KEY
+    enabled: true
+    timeout_seconds: 30
+    max_retries: 2
+    max_output_tokens: 2048
+    capabilities: [chat, text]
+    fallback: openrouter_free
+  openrouter_free:
     provider: openrouter
-    model: ${OPENROUTER_MODEL}
-    purpose: optional_free_model_fallback
-
-routing:
-  require_human_approval_for_provider_data_transfer: true
-  fallback_on:
-    - timeout
-    - rate_limit
-    - provider_unavailable
-  do_not_fallback_on:
-    - authentication_error
-    - policy_violation
+    model: "${OPENROUTER_MODEL}"
+    api_key_env: OPENROUTER_API_KEY
+    enabled: true
+    timeout_seconds: 45
+    max_retries: 1
+    max_output_tokens: 2048
+    capabilities: [chat, text]
+    fallback: null

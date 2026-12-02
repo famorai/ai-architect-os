@@ -86,3 +86,8 @@ scripts/                Rotinas locais e manutenção
 - `docs/ROADMAP.md`
 - `docs/INTERVIEW_PORTFOLIO.md`
 - `docs/adr/0001-initial-architecture.md`
+
+
+## Fase 1 — LLM Gateway
+
+Consulte `docs/LLM_GATEWAY.md`. Instale com `pip install -e ".[dev,gateway]"`; use `LLM_MODEL_ALIAS=default` para o mock offline.

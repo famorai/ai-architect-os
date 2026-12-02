@@ -9,4 +9,11 @@ src/ai_architect_os.egg-info/requires.txt
 src/ai_architect_os.egg-info/top_level.txt
 src/ai_architect_os/api/__init__.py
 src/ai_architect_os/api/main.py
+src/ai_architect_os/llm/__init__.py
+src/ai_architect_os/llm/errors.py
+src/ai_architect_os/llm/gateway.py
+src/ai_architect_os/llm/providers.py
+src/ai_architect_os/llm/registry.py
+src/ai_architect_os/llm/schemas.py
 tests/test_api.py
+tests/test_llm_gateway.py

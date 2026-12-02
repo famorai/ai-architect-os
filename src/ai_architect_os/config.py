@@ -5,16 +5,14 @@ class Settings(BaseSettings):
     app_env: str = "development"
     app_name: str = "ai-architect-os"
     log_level: str = "INFO"
-    llm_provider: str = "mock"
-    llm_model: str = ""
-    llm_api_key: str = ""
-    llm_base_url: str = ""
-    llm_timeout_seconds: int = 60
-    llm_max_retries: int = 2
+    llm_model_alias: str = "default"
+    llm_fallback_alias: str = ""
+    llm_registry_path: str = "config/models.yaml"
+    llm_temperature: float = 0.2
+    llm_max_output_tokens: int = 2048
     autonomy_level: int = 0
     allow_external_tools: bool = False
     allow_production_actions: bool = False
-    max_tool_calls_per_mission: int = 5
     require_human_approval_for_deploy: bool = True
 
 settings = Settings()
