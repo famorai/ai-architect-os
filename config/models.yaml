@@ -1,0 +1,28 @@
+# Illustrative aliases, not guaranteed model IDs. Verify provider catalog and terms before use.
+models:
+  default:
+    provider: mock
+    model: mock
+    purpose: development_without_external_calls
+  fast_reasoning:
+    provider: groq
+    model: ${GROQ_MODEL}
+    purpose: low_latency_experiment
+  general:
+    provider: gemini
+    model: ${GEMINI_MODEL}
+    purpose: general_reasoning_and_multilingual
+  fallback:
+    provider: openrouter
+    model: ${OPENROUTER_MODEL}
+    purpose: optional_free_model_fallback
+
+routing:
+  require_human_approval_for_provider_data_transfer: true
+  fallback_on:
+    - timeout
+    - rate_limit
+    - provider_unavailable
+  do_not_fallback_on:
+    - authentication_error
+    - policy_violation

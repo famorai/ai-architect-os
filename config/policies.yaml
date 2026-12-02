@@ -1,0 +1,20 @@
+autonomy:
+  default_level: 0
+  levels:
+    0: "Plan and explain; no external side effects"
+    1: "Read-only tools in approved scope"
+    2: "Write only in isolated development workspace/branch"
+    3: "Controlled deployment after explicit human approval"
+
+tools:
+  external_tools_enabled: false
+  default_allowlist: []
+  require_schema_validation: true
+  max_calls_per_mission: 5
+
+approvals:
+  production_deploy: true
+  destructive_action: true
+  external_spend: true
+  credential_or_permission_change: true
+  send_sensitive_data_to_external_model: true

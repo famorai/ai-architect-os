@@ -1,0 +1,13 @@
+gates:
+  unit_tests_pass_rate: 1.0
+  unresolved_critical_security_findings: 0
+  unresolved_high_security_findings: 0
+  citation_correctness_minimum: 0.95
+  faithfulness_initial_target: 0.90
+  max_core_metric_regression_percentage_points: 3
+  require_human_approval_for_production: true
+
+metrics:
+  retrieval: [recall_at_k, precision_at_k, mrr, ndcg]
+  generation: [faithfulness, answer_relevancy, citation_correctness, abstention_quality]
+  operations: [p50_latency, p95_latency, error_rate, tokens_in, tokens_out, estimated_cost]

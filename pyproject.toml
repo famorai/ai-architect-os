@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-architect-os"
+version = "0.1.0"
+description = "Multi-agent AI solution architecture and engineering platform"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+  "python-dotenv>=1.0",
+  "httpx>=0.27",
+  "structlog>=24.4",
+]
+
+[project.optional-dependencies]
+agents = ["langgraph>=0.2", "langchain>=0.3", "langchain-core>=0.3", "litellm>=1.50"]
+rag = ["qdrant-client>=1.12", "psycopg[binary]>=3.2", "pgvector>=0.3", "sentence-transformers>=3.3"]
+eval = ["ragas>=0.2", "deepeval>=2.0"]
+observability = ["opentelemetry-api>=1.28", "opentelemetry-sdk>=1.28"]
+dev = ["pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.8", "mypy>=1.13"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true

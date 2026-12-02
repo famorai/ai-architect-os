@@ -1,0 +1,12 @@
+README.md
+pyproject.toml
+src/ai_architect_os/__init__.py
+src/ai_architect_os/config.py
+src/ai_architect_os.egg-info/PKG-INFO
+src/ai_architect_os.egg-info/SOURCES.txt
+src/ai_architect_os.egg-info/dependency_links.txt
+src/ai_architect_os.egg-info/requires.txt
+src/ai_architect_os.egg-info/top_level.txt
+src/ai_architect_os/api/__init__.py
+src/ai_architect_os/api/main.py
+tests/test_api.py
