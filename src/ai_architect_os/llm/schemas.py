@@ -1,10 +1,12 @@
 from dataclasses import dataclass, field
 from typing import Any
 
+
 @dataclass(frozen=True)
 class Message:
     role: str
     content: str
+
 
 @dataclass(frozen=True)
 class GenerationRequest:
@@ -14,6 +16,7 @@ class GenerationRequest:
     temperature: float = 0.2
     max_output_tokens: int = 1024
     metadata: dict[str, Any] = field(default_factory=dict)
+
 
 @dataclass(frozen=True)
 class GenerationResponse:

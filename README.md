@@ -90,4 +90,20 @@ scripts/                Rotinas locais e manutenção
 
 ## Fase 1 — LLM Gateway
 
+**Status:** implementado e validado com Mock, Gemini, Groq e OpenRouter.
+
+- Seleção de modelos por alias e configuração YAML.
+- Retry para falhas transitórias.
+- Fallback encadeado entre provedores.
+- Modo Mock para desenvolvimento offline.
+- Testes automatizados e smoke tests reais.
+
 Consulte `docs/LLM_GATEWAY.md`. Instale com `pip install -e ".[dev,gateway]"`; use `LLM_MODEL_ALIAS=default` para o mock offline.
+
+Instalação:
+
+```bash
+pip install -e ".[dev,gateway]"
+```
+
+Para execução offline, utilize LLM_MODEL_ALIAS=default. Para utilizar provedores hospedados, configure o alias e as credenciais correspondentes no .env.

@@ -1,5 +1,6 @@
 # Model IDs and free-tier availability must be verified against current provider catalogs.
 models:
+  # Default offline profile for local development and tests.
   default:
     provider: mock
     model: mock
@@ -9,6 +10,8 @@ models:
     max_output_tokens: 1024
     capabilities: [chat, text]
     fallback: null
+
+  # Real provider chain: Gemini -> Groq -> OpenRouter.
   gemini_general:
     provider: gemini
     model: "${GEMINI_MODEL}"
@@ -19,6 +22,7 @@ models:
     max_output_tokens: 2048
     capabilities: [chat, text]
     fallback: groq_fast
+
   groq_fast:
     provider: groq
     model: "${GROQ_MODEL}"
@@ -29,6 +33,7 @@ models:
     max_output_tokens: 2048
     capabilities: [chat, text]
     fallback: openrouter_free
+
   openrouter_free:
     provider: openrouter
     model: "${OPENROUTER_MODEL}"
